@@ -1,0 +1,10 @@
+{
+ "1gpu": 0,
+ "ddp": 0,
+ "zero2": 0,
+ "fsdp2": 0,
+ "ddp_profile": 0,
+ "zero2_profile": 0,
+ "fsdp2_profile": 0,
+ "triton": 0
+}

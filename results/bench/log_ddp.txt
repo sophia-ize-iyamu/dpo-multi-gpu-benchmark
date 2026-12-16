@@ -1,0 +1,154 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 252/290 [00:00<00:00, 2517.58it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2608.11it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 2548.16it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2601.61it/s]
+Dropping fully truncated examples from train dataset:   0%|          | 0/2000 [00:00<?, ? examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 14895.63 examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 14719.03 examples/s]
+Dropping fully truncated examples from train dataset:   0%|          | 0/2000 [00:00<?, ? examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 14597.41 examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 14426.03 examples/s]
+  0%|          | 0/40 [00:00<?, ?it/s][rank1]:[W1213 22:10:32.675225816 reducer.cpp:1502] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank0]:[W1213 22:10:32.700304011 reducer.cpp:1502] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+  2%|▎         | 1/40 [00:03<02:27,  3.78s/it]                                              {'loss': '0.9171', 'grad_norm': 'nan', 'learning_rate': '5e-05', 'entropy': '0.3703', 'num_tokens': '5907', 'logits/chosen': '-1.539', 'logits/rejected': '-1.809', 'mean_token_accuracy': '0.9126', 'rewards/chosen': '0', 'rewards/rejected': '0', 'rewards/accuracies': '0', 'rewards/margins': '0', 'logps/chosen': '-1.842', 'logps/rejected': '-16.2', 'epoch': '0.016'}
+  2%|▎         | 1/40 [00:03<02:27,  3.78s/it]  5%|▌         | 2/40 [00:05<01:41,  2.66s/it]                                              {'loss': '0.9085', 'grad_norm': '20.99', 'learning_rate': '4.875e-05', 'entropy': '0.3472', 'num_tokens': '1.192e+04', 'logits/chosen': '-1.539', 'logits/rejected': '-1.778', 'mean_token_accuracy': '0.9033', 'rewards/chosen': '0', 'rewards/rejected': '0', 'rewards/accuracies': '0', 'rewards/margins': '0', 'logps/chosen': '-1.806', 'logps/rejected': '-14.78', 'epoch': '0.032'}
+  5%|▌         | 2/40 [00:05<01:41,  2.66s/it]  8%|▊         | 3/40 [00:07<01:25,  2.30s/it]                                              {'loss': '0.5575', 'grad_norm': '7.753', 'learning_rate': '4.75e-05', 'entropy': '0.1423', 'num_tokens': '1.763e+04', 'logits/chosen': '-1.444', 'logits/rejected': '-1.705', 'mean_token_accuracy': '0.9626', 'rewards/chosen': '0.0003469', 'rewards/rejected': '-1.043', 'rewards/accuracies': '0.9062', 'rewards/margins': '1.043', 'logps/chosen': '-1.69', 'logps/rejected': '-24.27', 'epoch': '0.048'}
+  8%|▊         | 3/40 [00:07<01:25,  2.30s/it] 10%|█         | 4/40 [00:09<01:17,  2.16s/it]                                              {'loss': '0.6507', 'grad_norm': '7.4', 'learning_rate': '4.625e-05', 'entropy': '0.1282', 'num_tokens': '2.352e+04', 'logits/chosen': '-1.363', 'logits/rejected': '-1.53', 'mean_token_accuracy': '0.9527', 'rewards/chosen': '0.02628', 'rewards/rejected': '-0.8564', 'rewards/accuracies': '0.6875', 'rewards/margins': '0.8827', 'logps/chosen': '-1.188', 'logps/rejected': '-16.61', 'epoch': '0.064'}
+ 10%|█         | 4/40 [00:09<01:17,  2.16s/it] 12%|█▎        | 5/40 [00:11<01:11,  2.05s/it]                                              {'loss': '0.4042', 'grad_norm': '7.611', 'learning_rate': '4.5e-05', 'entropy': '0.2146', 'num_tokens': '2.949e+04', 'logits/chosen': '-1.348', 'logits/rejected': '-1.795', 'mean_token_accuracy': '0.9665', 'rewards/chosen': '0.08916', 'rewards/rejected': '-2.443', 'rewards/accuracies': '0.8125', 'rewards/margins': '2.532', 'logps/chosen': '-0.8008', 'logps/rejected': '-39.94', 'epoch': '0.08'}
+ 12%|█▎        | 5/40 [00:11<01:11,  2.05s/it] 15%|█▌        | 6/40 [00:13<01:07,  1.99s/it]                                              {'loss': '0.3836', 'grad_norm': '5.908', 'learning_rate': '4.375e-05', 'entropy': '0.1905', 'num_tokens': '3.546e+04', 'logits/chosen': '-1.326', 'logits/rejected': '-1.816', 'mean_token_accuracy': '0.9592', 'rewards/chosen': '0.0879', 'rewards/rejected': '-3.009', 'rewards/accuracies': '0.9688', 'rewards/margins': '3.097', 'logps/chosen': '-0.9281', 'logps/rejected': '-46.56', 'epoch': '0.096'}
+ 15%|█▌        | 6/40 [00:13<01:07,  1.99s/it] 18%|█▊        | 7/40 [00:15<01:04,  1.95s/it]                                              {'loss': '0.386', 'grad_norm': '1.585', 'learning_rate': '4.25e-05', 'entropy': '0.1349', 'num_tokens': '4.134e+04', 'logits/chosen': '-1.293', 'logits/rejected': '-1.729', 'mean_token_accuracy': '0.9706', 'rewards/chosen': '0.09646', 'rewards/rejected': '-3.08', 'rewards/accuracies': '0.8438', 'rewards/margins': '3.176', 'logps/chosen': '-0.6629', 'logps/rejected': '-45.52', 'epoch': '0.112'}
+ 18%|█▊        | 7/40 [00:15<01:04,  1.95s/it] 20%|██        | 8/40 [00:16<01:01,  1.91s/it]                                              {'loss': '0.4502', 'grad_norm': '2.573', 'learning_rate': '4.125e-05', 'entropy': '0.0985', 'num_tokens': '4.745e+04', 'logits/chosen': '-1.252', 'logits/rejected': '-1.664', 'mean_token_accuracy': '0.9627', 'rewards/chosen': '0.08276', 'rewards/rejected': '-3.049', 'rewards/accuracies': '0.9062', 'rewards/margins': '3.131', 'logps/chosen': '-1.063', 'logps/rejected': '-43.68', 'epoch': '0.128'}
+ 20%|██        | 8/40 [00:16<01:01,  1.91s/it] 22%|██▎       | 9/40 [00:18<00:59,  1.91s/it]                                              {'loss': '0.2743', 'grad_norm': '2.419', 'learning_rate': '4e-05', 'entropy': '0.09429', 'num_tokens': '5.334e+04', 'logits/chosen': '-1.221', 'logits/rejected': '-1.842', 'mean_token_accuracy': '0.9815', 'rewards/chosen': '0.1036', 'rewards/rejected': '-4.896', 'rewards/accuracies': '0.9688', 'rewards/margins': '5', 'logps/chosen': '-0.6907', 'logps/rejected': '-67.61', 'epoch': '0.144'}
+ 22%|██▎       | 9/40 [00:18<00:59,  1.91s/it] 25%|██▌       | 10/40 [00:20<00:57,  1.90s/it]                                               {'loss': '0.3847', 'grad_norm': '2.357', 'learning_rate': '3.875e-05', 'entropy': '0.07861', 'num_tokens': '5.936e+04', 'logits/chosen': '-1.216', 'logits/rejected': '-1.679', 'mean_token_accuracy': '0.9705', 'rewards/chosen': '0.08708', 'rewards/rejected': '-3.948', 'rewards/accuracies': '0.9375', 'rewards/margins': '4.035', 'logps/chosen': '-0.8631', 'logps/rejected': '-54.11', 'epoch': '0.16'}
+ 25%|██▌       | 10/40 [00:20<00:57,  1.90s/it] 28%|██▊       | 11/40 [00:22<00:55,  1.91s/it]                                               {'loss': '0.3178', 'grad_norm': '2.136', 'learning_rate': '3.75e-05', 'entropy': '0.08069', 'num_tokens': '6.534e+04', 'logits/chosen': '-1.215', 'logits/rejected': '-1.729', 'mean_token_accuracy': '0.9666', 'rewards/chosen': '0.09776', 'rewards/rejected': '-4.611', 'rewards/accuracies': '0.9688', 'rewards/margins': '4.708', 'logps/chosen': '-0.6563', 'logps/rejected': '-62.78', 'epoch': '0.176'}
+ 28%|██▊       | 11/40 [00:22<00:55,  1.91s/it] 30%|███       | 12/40 [00:24<00:53,  1.90s/it]                                               {'loss': '0.4551', 'grad_norm': '4.653', 'learning_rate': '3.625e-05', 'entropy': '0.06826', 'num_tokens': '7.118e+04', 'logits/chosen': '-1.22', 'logits/rejected': '-1.577', 'mean_token_accuracy': '0.9737', 'rewards/chosen': '0.09661', 'rewards/rejected': '-3.612', 'rewards/accuracies': '0.9062', 'rewards/margins': '3.709', 'logps/chosen': '-0.8702', 'logps/rejected': '-48.67', 'epoch': '0.192'}
+ 30%|███       | 12/40 [00:24<00:53,  1.90s/it] 32%|███▎      | 13/40 [00:26<00:51,  1.90s/it]                                               {'loss': '0.4821', 'grad_norm': '7.172', 'learning_rate': '3.5e-05', 'entropy': '0.07583', 'num_tokens': '7.708e+04', 'logits/chosen': '-1.205', 'logits/rejected': '-1.64', 'mean_token_accuracy': '0.947', 'rewards/chosen': '0.03502', 'rewards/rejected': '-4.527', 'rewards/accuracies': '0.8125', 'rewards/margins': '4.562', 'logps/chosen': '-1.356', 'logps/rejected': '-59.43', 'epoch': '0.208'}
+ 32%|███▎      | 13/40 [00:26<00:51,  1.90s/it] 35%|███▌      | 14/40 [00:28<00:49,  1.89s/it]                                               {'loss': '0.358', 'grad_norm': '5.111', 'learning_rate': '3.375e-05', 'entropy': '0.07945', 'num_tokens': '8.297e+04', 'logits/chosen': '-1.2', 'logits/rejected': '-1.759', 'mean_token_accuracy': '0.9666', 'rewards/chosen': '0.09221', 'rewards/rejected': '-5.399', 'rewards/accuracies': '0.9062', 'rewards/margins': '5.492', 'logps/chosen': '-0.8926', 'logps/rejected': '-71.63', 'epoch': '0.224'}
+ 35%|███▌      | 14/40 [00:28<00:49,  1.89s/it] 38%|███▊      | 15/40 [00:30<00:47,  1.91s/it]                                               {'loss': '0.3236', 'grad_norm': '3.003', 'learning_rate': '3.25e-05', 'entropy': '0.07102', 'num_tokens': '8.903e+04', 'logits/chosen': '-1.2', 'logits/rejected': '-1.672', 'mean_token_accuracy': '0.9737', 'rewards/chosen': '0.1217', 'rewards/rejected': '-4.591', 'rewards/accuracies': '0.9688', 'rewards/margins': '4.713', 'logps/chosen': '-0.4546', 'logps/rejected': '-60.45', 'epoch': '0.24'}
+ 38%|███▊      | 15/40 [00:30<00:47,  1.91s/it] 40%|████      | 16/40 [00:32<00:45,  1.91s/it]                                               {'loss': '0.2657', 'grad_norm': '1.657', 'learning_rate': '3.125e-05', 'entropy': '0.06202', 'num_tokens': '9.498e+04', 'logits/chosen': '-1.224', 'logits/rejected': '-1.754', 'mean_token_accuracy': '0.9776', 'rewards/chosen': '0.1136', 'rewards/rejected': '-5.896', 'rewards/accuracies': '0.9688', 'rewards/margins': '6.009', 'logps/chosen': '-0.5424', 'logps/rejected': '-77.13', 'epoch': '0.256'}
+ 40%|████      | 16/40 [00:32<00:45,  1.91s/it] 42%|████▎     | 17/40 [00:34<00:43,  1.91s/it]                                               {'loss': '0.3085', 'grad_norm': '1.508', 'learning_rate': '3e-05', 'entropy': '0.05511', 'num_tokens': '1.008e+05', 'logits/chosen': '-1.187', 'logits/rejected': '-1.602', 'mean_token_accuracy': '0.9702', 'rewards/chosen': '0.1221', 'rewards/rejected': '-4.856', 'rewards/accuracies': '0.9375', 'rewards/margins': '4.978', 'logps/chosen': '-0.5239', 'logps/rejected': '-63.91', 'epoch': '0.272'}
+ 42%|████▎     | 17/40 [00:34<00:43,  1.91s/it] 45%|████▌     | 18/40 [00:35<00:41,  1.91s/it]                                               {'loss': '0.3852', 'grad_norm': '2.252', 'learning_rate': '2.875e-05', 'entropy': '0.05409', 'num_tokens': '1.067e+05', 'logits/chosen': '-1.171', 'logits/rejected': '-1.589', 'mean_token_accuracy': '0.9701', 'rewards/chosen': '0.09605', 'rewards/rejected': '-4.59', 'rewards/accuracies': '0.9062', 'rewards/margins': '4.686', 'logps/chosen': '-0.8348', 'logps/rejected': '-59.96', 'epoch': '0.288'}
+ 45%|████▌     | 18/40 [00:35<00:41,  1.91s/it] 48%|████▊     | 19/40 [00:37<00:39,  1.90s/it]                                               {'loss': '0.4206', 'grad_norm': '3.029', 'learning_rate': '2.75e-05', 'entropy': '0.04153', 'num_tokens': '1.128e+05', 'logits/chosen': '-1.14', 'logits/rejected': '-1.515', 'mean_token_accuracy': '0.9667', 'rewards/chosen': '0.04923', 'rewards/rejected': '-4.17', 'rewards/accuracies': '0.9375', 'rewards/margins': '4.219', 'logps/chosen': '-1.268', 'logps/rejected': '-54.35', 'epoch': '0.304'}
+ 48%|████▊     | 19/40 [00:37<00:39,  1.90s/it] 50%|█████     | 20/40 [00:39<00:38,  1.92s/it]                                               {'loss': '0.3466', 'grad_norm': '2.548', 'learning_rate': '2.625e-05', 'entropy': '0.04513', 'num_tokens': '1.186e+05', 'logits/chosen': '-1.141', 'logits/rejected': '-1.562', 'mean_token_accuracy': '0.9851', 'rewards/chosen': '0.1049', 'rewards/rejected': '-4.725', 'rewards/accuracies': '0.8438', 'rewards/margins': '4.83', 'logps/chosen': '-0.5666', 'logps/rejected': '-62.02', 'epoch': '0.32'}
+ 50%|█████     | 20/40 [00:39<00:38,  1.92s/it] 52%|█████▎    | 21/40 [00:41<00:36,  1.92s/it]                                               {'loss': '0.2978', 'grad_norm': '2.742', 'learning_rate': '2.5e-05', 'entropy': '0.05409', 'num_tokens': '1.244e+05', 'logits/chosen': '-1.12', 'logits/rejected': '-1.602', 'mean_token_accuracy': '0.9815', 'rewards/chosen': '0.1128', 'rewards/rejected': '-5.499', 'rewards/accuracies': '0.9688', 'rewards/margins': '5.612', 'logps/chosen': '-0.616', 'logps/rejected': '-70.54', 'epoch': '0.336'}
+ 52%|█████▎    | 21/40 [00:41<00:36,  1.92s/it] 55%|█████▌    | 22/40 [00:43<00:34,  1.92s/it]                                               {'loss': '0.3272', 'grad_norm': '2.976', 'learning_rate': '2.375e-05', 'entropy': '0.04993', 'num_tokens': '1.305e+05', 'logits/chosen': '-1.111', 'logits/rejected': '-1.53', 'mean_token_accuracy': '0.9704', 'rewards/chosen': '0.1189', 'rewards/rejected': '-4.601', 'rewards/accuracies': '1', 'rewards/margins': '4.72', 'logps/chosen': '-0.724', 'logps/rejected': '-59.7', 'epoch': '0.352'}
+ 55%|█████▌    | 22/40 [00:43<00:34,  1.92s/it] 57%|█████▊    | 23/40 [00:45<00:33,  1.99s/it]                                               {'loss': '0.4016', 'grad_norm': 'nan', 'learning_rate': '2.25e-05', 'entropy': '0.05228', 'num_tokens': '1.363e+05', 'logits/chosen': '-1.11', 'logits/rejected': '-1.492', 'mean_token_accuracy': '0.9669', 'rewards/chosen': '0.08345', 'rewards/rejected': '-4.315', 'rewards/accuracies': '0.9688', 'rewards/margins': '4.398', 'logps/chosen': '-0.9227', 'logps/rejected': '-56.23', 'epoch': '0.368'}
+ 57%|█████▊    | 23/40 [00:45<00:33,  1.99s/it] 60%|██████    | 24/40 [00:47<00:31,  1.98s/it]                                               {'loss': '0.4399', 'grad_norm': '2.119', 'learning_rate': '2.125e-05', 'entropy': '0.04185', 'num_tokens': '1.42e+05', 'logits/chosen': '-1.101', 'logits/rejected': '-1.512', 'mean_token_accuracy': '0.963', 'rewards/chosen': '0.05213', 'rewards/rejected': '-4.692', 'rewards/accuracies': '0.9375', 'rewards/margins': '4.745', 'logps/chosen': '-1.273', 'logps/rejected': '-60.36', 'epoch': '0.384'}
+ 60%|██████    | 24/40 [00:47<00:31,  1.98s/it] 62%|██████▎   | 25/40 [00:49<00:29,  1.98s/it]                                               {'loss': '0.3312', 'grad_norm': '3.258', 'learning_rate': '2e-05', 'entropy': '0.04585', 'num_tokens': '1.48e+05', 'logits/chosen': '-1.09', 'logits/rejected': '-1.569', 'mean_token_accuracy': '0.97', 'rewards/chosen': '0.0858', 'rewards/rejected': '-5.56', 'rewards/accuracies': '0.9375', 'rewards/margins': '5.646', 'logps/chosen': '-0.8971', 'logps/rejected': '-71.44', 'epoch': '0.4'}
+ 62%|██████▎   | 25/40 [00:49<00:29,  1.98s/it] 65%|██████▌   | 26/40 [00:51<00:27,  1.97s/it]                                               {'loss': '0.3503', 'grad_norm': '2.797', 'learning_rate': '1.875e-05', 'entropy': '0.04516', 'num_tokens': '1.539e+05', 'logits/chosen': '-1.091', 'logits/rejected': '-1.584', 'mean_token_accuracy': '0.9663', 'rewards/chosen': '0.07227', 'rewards/rejected': '-5.573', 'rewards/accuracies': '0.9688', 'rewards/margins': '5.645', 'logps/chosen': '-1.02', 'logps/rejected': '-71.46', 'epoch': '0.416'}
+ 65%|██████▌   | 26/40 [00:51<00:27,  1.97s/it] 68%|██████▊   | 27/40 [00:53<00:25,  1.97s/it]                                               {'loss': '0.319', 'grad_norm': '1.607', 'learning_rate': '1.75e-05', 'entropy': '0.04984', 'num_tokens': '1.6e+05', 'logits/chosen': '-1.088', 'logits/rejected': '-1.62', 'mean_token_accuracy': '0.9701', 'rewards/chosen': '0.09367', 'rewards/rejected': '-5.882', 'rewards/accuracies': '0.9688', 'rewards/margins': '5.976', 'logps/chosen': '-0.9216', 'logps/rejected': '-75.23', 'epoch': '0.432'}
+ 68%|██████▊   | 27/40 [00:53<00:25,  1.97s/it] 70%|███████   | 28/40 [00:55<00:23,  1.94s/it]                                               {'loss': '0.3293', 'grad_norm': '6.129', 'learning_rate': '1.625e-05', 'entropy': '0.05821', 'num_tokens': '1.658e+05', 'logits/chosen': '-1.097', 'logits/rejected': '-1.692', 'mean_token_accuracy': '0.9549', 'rewards/chosen': '0.05505', 'rewards/rejected': '-6.835', 'rewards/accuracies': '0.9688', 'rewards/margins': '6.89', 'logps/chosen': '-1.295', 'logps/rejected': '-87.06', 'epoch': '0.448'}
+ 70%|███████   | 28/40 [00:55<00:23,  1.94s/it] 72%|███████▎  | 29/40 [00:57<00:21,  1.92s/it]                                               {'loss': '0.3703', 'grad_norm': '7.862', 'learning_rate': '1.5e-05', 'entropy': '0.05476', 'num_tokens': '1.719e+05', 'logits/chosen': '-1.114', 'logits/rejected': '-1.486', 'mean_token_accuracy': '0.9694', 'rewards/chosen': '0.1025', 'rewards/rejected': '-4.655', 'rewards/accuracies': '0.9375', 'rewards/margins': '4.758', 'logps/chosen': '-0.8006', 'logps/rejected': '-59.36', 'epoch': '0.464'}
+ 72%|███████▎  | 29/40 [00:57<00:21,  1.92s/it] 75%|███████▌  | 30/40 [00:59<00:19,  1.94s/it]                                               {'loss': '0.2699', 'grad_norm': '2.376', 'learning_rate': '1.375e-05', 'entropy': '0.04925', 'num_tokens': '1.779e+05', 'logits/chosen': '-1.057', 'logits/rejected': '-1.643', 'mean_token_accuracy': '0.9697', 'rewards/chosen': '0.09253', 'rewards/rejected': '-6.326', 'rewards/accuracies': '0.9688', 'rewards/margins': '6.419', 'logps/chosen': '-0.7177', 'logps/rejected': '-80.45', 'epoch': '0.48'}
+ 75%|███████▌  | 30/40 [00:59<00:19,  1.94s/it] 78%|███████▊  | 31/40 [01:01<00:17,  1.92s/it]                                               {'loss': '0.407', 'grad_norm': '2.986', 'learning_rate': '1.25e-05', 'entropy': '0.0415', 'num_tokens': '1.838e+05', 'logits/chosen': '-1.083', 'logits/rejected': '-1.315', 'mean_token_accuracy': '0.9702', 'rewards/chosen': '0.1107', 'rewards/rejected': '-2.92', 'rewards/accuracies': '1', 'rewards/margins': '3.031', 'logps/chosen': '-0.5725', 'logps/rejected': '-37.89', 'epoch': '0.496'}
+ 78%|███████▊  | 31/40 [01:01<00:17,  1.92s/it] 80%|████████  | 32/40 [01:03<00:15,  1.90s/it]                                               {'loss': '0.2768', 'grad_norm': '1.799', 'learning_rate': '1.125e-05', 'entropy': '0.04116', 'num_tokens': '1.898e+05', 'logits/chosen': '-1.087', 'logits/rejected': '-1.487', 'mean_token_accuracy': '0.9848', 'rewards/chosen': '0.1564', 'rewards/rejected': '-4.742', 'rewards/accuracies': '0.9375', 'rewards/margins': '4.899', 'logps/chosen': '-0.2252', 'logps/rejected': '-60.66', 'epoch': '0.512'}
+ 80%|████████  | 32/40 [01:03<00:15,  1.90s/it] 82%|████████▎ | 33/40 [01:04<00:13,  1.89s/it]                                               {'loss': '0.3179', 'grad_norm': '1.746', 'learning_rate': '1e-05', 'entropy': '0.04164', 'num_tokens': '1.959e+05', 'logits/chosen': '-1.069', 'logits/rejected': '-1.533', 'mean_token_accuracy': '0.9853', 'rewards/chosen': '0.08424', 'rewards/rejected': '-5.368', 'rewards/accuracies': '0.9688', 'rewards/margins': '5.452', 'logps/chosen': '-0.8589', 'logps/rejected': '-68.69', 'epoch': '0.528'}
+ 82%|████████▎ | 33/40 [01:04<00:13,  1.89s/it] 85%|████████▌ | 34/40 [01:06<00:11,  1.90s/it]                                               {'loss': '0.279', 'grad_norm': '1.827', 'learning_rate': '8.75e-06', 'entropy': '0.04782', 'num_tokens': '2.017e+05', 'logits/chosen': '-1.076', 'logits/rejected': '-1.632', 'mean_token_accuracy': '0.9704', 'rewards/chosen': '0.08565', 'rewards/rejected': '-6.653', 'rewards/accuracies': '0.9375', 'rewards/margins': '6.739', 'logps/chosen': '-0.914', 'logps/rejected': '-84.65', 'epoch': '0.544'}
+ 85%|████████▌ | 34/40 [01:06<00:11,  1.90s/it] 88%|████████▊ | 35/40 [01:08<00:09,  1.91s/it]                                               {'loss': '0.3781', 'grad_norm': '1.736', 'learning_rate': '7.5e-06', 'entropy': '0.04045', 'num_tokens': '2.077e+05', 'logits/chosen': '-1.07', 'logits/rejected': '-1.404', 'mean_token_accuracy': '0.9851', 'rewards/chosen': '0.08384', 'rewards/rejected': '-4.28', 'rewards/accuracies': '0.9375', 'rewards/margins': '4.364', 'logps/chosen': '-1.014', 'logps/rejected': '-54.69', 'epoch': '0.56'}
+ 88%|████████▊ | 35/40 [01:08<00:09,  1.91s/it] 90%|█████████ | 36/40 [01:10<00:07,  1.90s/it]                                               {'loss': '0.2606', 'grad_norm': '1.462', 'learning_rate': '6.25e-06', 'entropy': '0.04697', 'num_tokens': '2.138e+05', 'logits/chosen': '-1.051', 'logits/rejected': '-1.545', 'mean_token_accuracy': '0.9739', 'rewards/chosen': '0.1149', 'rewards/rejected': '-5.718', 'rewards/accuracies': '0.9688', 'rewards/margins': '5.833', 'logps/chosen': '-0.557', 'logps/rejected': '-72.45', 'epoch': '0.576'}
+ 90%|█████████ | 36/40 [01:10<00:07,  1.90s/it] 92%|█████████▎| 37/40 [01:12<00:05,  1.89s/it]                                               {'loss': '0.3519', 'grad_norm': '2.552', 'learning_rate': '5e-06', 'entropy': '0.04087', 'num_tokens': '2.198e+05', 'logits/chosen': '-1.059', 'logits/rejected': '-1.434', 'mean_token_accuracy': '0.9701', 'rewards/chosen': '0.0932', 'rewards/rejected': '-4.49', 'rewards/accuracies': '0.9688', 'rewards/margins': '4.584', 'logps/chosen': '-0.8632', 'logps/rejected': '-57.14', 'epoch': '0.592'}
+ 92%|█████████▎| 37/40 [01:12<00:05,  1.89s/it] 95%|█████████▌| 38/40 [01:14<00:03,  1.88s/it]                                               {'loss': '0.4375', 'grad_norm': '3.19', 'learning_rate': '3.75e-06', 'entropy': '0.04699', 'num_tokens': '2.258e+05', 'logits/chosen': '-1.038', 'logits/rejected': '-1.474', 'mean_token_accuracy': '0.9706', 'rewards/chosen': '0.09518', 'rewards/rejected': '-4.722', 'rewards/accuracies': '0.8438', 'rewards/margins': '4.818', 'logps/chosen': '-1.024', 'logps/rejected': '-60.66', 'epoch': '0.608'}
+ 95%|█████████▌| 38/40 [01:14<00:03,  1.88s/it] 98%|█████████▊| 39/40 [01:16<00:01,  1.88s/it]                                               {'loss': '0.1783', 'grad_norm': '3.467', 'learning_rate': '2.5e-06', 'entropy': '0.04575', 'num_tokens': '2.319e+05', 'logits/chosen': '-1.06', 'logits/rejected': '-1.685', 'mean_token_accuracy': '0.9738', 'rewards/chosen': '0.116', 'rewards/rejected': '-7.388', 'rewards/accuracies': '1', 'rewards/margins': '7.504', 'logps/chosen': '-0.6299', 'logps/rejected': '-93.28', 'epoch': '0.624'}
+ 98%|█████████▊| 39/40 [01:16<00:01,  1.88s/it]100%|██████████| 40/40 [01:18<00:00,  1.88s/it]                                               {'loss': '0.29', 'grad_norm': '2.385', 'learning_rate': '1.25e-06', 'entropy': '0.04526', 'num_tokens': '2.379e+05', 'logits/chosen': '-1.032', 'logits/rejected': '-1.474', 'mean_token_accuracy': '0.9778', 'rewards/chosen': '0.1472', 'rewards/rejected': '-5.107', 'rewards/accuracies': '0.9688', 'rewards/margins': '5.254', 'logps/chosen': '-0.4669', 'logps/rejected': '-64.84', 'epoch': '0.64'}
+100%|██████████| 40/40 [01:18<00:00,  1.88s/it]                                               {'train_runtime': '78.2', 'train_samples_per_second': '16.37', 'train_steps_per_second': '0.512', 'train_loss': '0.3898', 'epoch': '0.64'}
+100%|██████████| 40/40 [01:18<00:00,  1.88s/it]100%|██████████| 40/40 [01:18<00:00,  1.95s/it]
+{
+ "label": "ddp",
+ "distributed_type": "DistributedType.MULTI_GPU",
+ "num_processes": 2,
+ "grad_acc": 4,
+ "pairs_per_step": 32,
+ "steps": 40,
+ "timed_steps": 35,
+ "mean_step_s": 1.9000443741428528,
+ "pairs_per_s": 16.84171192814159,
+ "train_wall_s": 80.85837294599997,
+ "losses": [
+  0.9170539379119873,
+  0.9084545969963074,
+  0.5574648380279541,
+  0.6507118344306946,
+  0.40416523814201355,
+  0.3836163282394409,
+  0.38602519035339355,
+  0.4502420425415039,
+  0.27431201934814453,
+  0.38474059104919434,
+  0.31781327724456787,
+  0.455081969499588,
+  0.48211774230003357,
+  0.3579546809196472,
+  0.3236468434333801,
+  0.2657068967819214,
+  0.30847522616386414,
+  0.38519078493118286,
+  0.42057234048843384,
+  0.3465779423713684,
+  0.29780712723731995,
+  0.32717037200927734,
+  0.4015612304210663,
+  0.4398753046989441,
+  0.3312075734138489,
+  0.3502541780471802,
+  0.31895631551742554,
+  0.3292885422706604,
+  0.3703179657459259,
+  0.2698550820350647,
+  0.4070163667201996,
+  0.2768123149871826,
+  0.3179226815700531,
+  0.2790205478668213,
+  0.378099262714386,
+  0.2606083154678345,
+  0.35191795229911804,
+  0.4375411868095398,
+  0.17826423048973083,
+  0.2900148630142212
+ ],
+ "learning_rates": [
+  5e-05,
+  4.875e-05,
+  4.75e-05,
+  4.6250000000000006e-05,
+  4.5e-05,
+  4.375e-05,
+  4.25e-05,
+  4.125e-05,
+  4e-05,
+  3.875e-05,
+  3.7500000000000003e-05,
+  3.625e-05,
+  3.5e-05,
+  3.375000000000001e-05,
+  3.2500000000000004e-05,
+  3.125e-05,
+  3e-05,
+  2.8749999999999997e-05,
+  2.7500000000000004e-05,
+  2.625e-05,
+  2.5e-05,
+  2.375e-05,
+  2.25e-05,
+  2.125e-05,
+  2e-05,
+  1.8750000000000002e-05,
+  1.75e-05,
+  1.6250000000000002e-05,
+  1.5e-05,
+  1.3750000000000002e-05,
+  1.25e-05,
+  1.125e-05,
+  1e-05,
+  8.75e-06,
+  7.5e-06,
+  6.25e-06,
+  5e-06,
+  3.75e-06,
+  2.5e-06,
+  1.25e-06
+ ],
+ "skipped_steps": [],
+ "final_loss_scale": 16384.0,
+ "deepspeed_fp16": null,
+ "deepspeed_zero": null,
+ "torch": "2.11.0+cu130",
+ "profiled": false
+}

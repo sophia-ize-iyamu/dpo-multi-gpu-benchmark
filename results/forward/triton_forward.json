@@ -1,0 +1,110 @@
+{
+ "gpu": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "triton": "3.6.0",
+ "shapes": [
+  {
+   "batch": 1,
+   "seq": 256,
+   "forward_ms_torch": 33.612081909179686,
+   "forward_ms_triton": 31.837802124023437,
+   "forward_ms_none": 26.408346557617186
+  },
+  {
+   "batch": 4,
+   "seq": 256,
+   "forward_ms_torch": 82.56657104492187,
+   "forward_ms_triton": 79.79534912109375,
+   "forward_ms_none": 76.230859375
+  },
+  {
+   "batch": 16,
+   "seq": 256,
+   "forward_ms_torch": 350.097265625,
+   "forward_ms_triton": 352.5185546875,
+   "forward_ms_none": 359.102880859375
+  }
+ ],
+ "profile": {
+  "torch": {
+   "kernel_ms": 393.203198,
+   "kernels_per_forward": 1533.0,
+   "rmsnorm_gpu_span_ms": 33.57189433333333,
+   "forward_gpu_span_ms": 395.94164700000005,
+   "top_kernels_ms": [
+    [
+     "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn",
+     141.81202333333331
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<a",
+     39.943894333333326
+    ],
+    [
+     "turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_tn",
+     38.113857333333335
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<a",
+     20.415646666666664
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespa",
+     20.40568533333334
+    ],
+    [
+     "volta_sgemm_128x64_tn",
+     19.21997999999999
+    ],
+    [
+     "volta_sgemm_64x64_nn",
+     17.27132199999999
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kerne",
+     15.018789333333345
+    ]
+   ]
+  },
+  "triton": {
+   "kernel_ms": 372.1960483333333,
+   "kernels_per_forward": 1190.0,
+   "rmsnorm_gpu_span_ms": 3.017358,
+   "forward_gpu_span_ms": 374.01653600000003,
+   "top_kernels_ms": [
+    [
+     "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn",
+     146.02281233333335
+    ],
+    [
+     "turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_tn",
+     39.67624833333335
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<a",
+     34.13217966666665
+    ],
+    [
+     "volta_sgemm_128x64_tn",
+     20.08062933333333
+    ],
+    [
+     "volta_sgemm_64x64_nn",
+     17.689273333333336
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<a",
+     15.357948333333361
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespa",
+     14.304395666666665
+    ],
+    [
+     "void (anonymous namespace)::softmax_warp_forward<float, float, float, 8, false, ",
+     12.027534666666666
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,88 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  91%|█████████▏| 265/290 [00:00<00:00, 2641.70it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2654.02it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 248/290 [00:00<00:00, 2478.24it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2708.14it/s]
+Dropping fully truncated examples from train dataset:   0%|          | 0/2000 [00:00<?, ? examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 15098.88 examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 14896.64 examples/s]
+  0%|          | 0/8 [00:00<?, ?it/s]Dropping fully truncated examples from train dataset:   0%|          | 0/2000 [00:00<?, ? examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 15032.70 examples/s]Dropping fully truncated examples from train dataset: 100%|██████████| 2000/2000 [00:00<00:00, 14858.27 examples/s]
+[rank0]:W1213 22:23:49.460000 607 torch/distributed/fsdp/_fully_shard/_fsdp_state.py:350] 1 of the 2 modules passed to fully_shard did not run forward before backward, which is error-prone since FSDP post-forward/pre-backward logic will not run for these modules. We recommend passing only modules that run forward together. Modules that did not run forward: [FSDPLinear(in_features=896, out_features=151936, bias=False)]
+[rank1]:W1213 22:23:49.479000 608 torch/distributed/fsdp/_fully_shard/_fsdp_state.py:350] 1 of the 2 modules passed to fully_shard did not run forward before backward, which is error-prone since FSDP post-forward/pre-backward logic will not run for these modules. We recommend passing only modules that run forward together. Modules that did not run forward: [FSDPLinear(in_features=896, out_features=151936, bias=False)]
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+ 12%|█▎        | 1/8 [00:07<00:49,  7.11s/it]                                             {'loss': '0.9188', 'grad_norm': 'nan', 'learning_rate': '5e-05', 'entropy': '0.371', 'num_tokens': '5907', 'logits/chosen': '-1.54', 'logits/rejected': '-1.811', 'mean_token_accuracy': '0.9126', 'rewards/chosen': '0', 'rewards/rejected': '0', 'rewards/accuracies': '0', 'rewards/margins': '0', 'logps/chosen': '-1.854', 'logps/rejected': '-16.19', 'epoch': '0.016'}
+ 12%|█▎        | 1/8 [00:07<00:49,  7.11s/it] 25%|██▌       | 2/8 [00:10<00:28,  4.67s/it]                                             {'loss': '0.9098', 'grad_norm': '21.05', 'learning_rate': '4.375e-05', 'entropy': '0.3479', 'num_tokens': '1.192e+04', 'logits/chosen': '-1.54', 'logits/rejected': '-1.78', 'mean_token_accuracy': '0.9033', 'rewards/chosen': '0', 'rewards/rejected': '0', 'rewards/accuracies': '0', 'rewards/margins': '0', 'logps/chosen': '-1.815', 'logps/rejected': '-14.76', 'epoch': '0.032'}
+ 25%|██▌       | 2/8 [00:10<00:28,  4.67s/it] 38%|███▊      | 3/8 [00:13<00:21,  4.29s/it]                                             {'loss': '0.5508', 'grad_norm': '7.45', 'learning_rate': '3.75e-05', 'entropy': '0.1515', 'num_tokens': '1.763e+04', 'logits/chosen': '-1.454', 'logits/rejected': '-1.711', 'mean_token_accuracy': '0.9626', 'rewards/chosen': '0.02312', 'rewards/rejected': '-0.9211', 'rewards/accuracies': '0.9062', 'rewards/margins': '0.9441', 'logps/chosen': '-1.47', 'logps/rejected': '-23.04', 'epoch': '0.048'}
+ 38%|███▊      | 3/8 [00:13<00:21,  4.29s/it] 50%|█████     | 4/8 [00:17<00:16,  4.07s/it]                                             {'loss': '0.6593', 'grad_norm': '8.02', 'learning_rate': '3.125e-05', 'entropy': '0.1315', 'num_tokens': '2.352e+04', 'logits/chosen': '-1.379', 'logits/rejected': '-1.54', 'mean_token_accuracy': '0.9527', 'rewards/chosen': '0.02389', 'rewards/rejected': '-0.7667', 'rewards/accuracies': '0.6875', 'rewards/margins': '0.7907', 'logps/chosen': '-1.219', 'logps/rejected': '-15.71', 'epoch': '0.064'}
+ 50%|█████     | 4/8 [00:17<00:16,  4.07s/it] 62%|██████▎   | 5/8 [00:34<00:26,  8.85s/it]                                             {'loss': '0.38', 'grad_norm': '4.476', 'learning_rate': '2.5e-05', 'entropy': '0.2298', 'num_tokens': '2.949e+04', 'logits/chosen': '-1.369', 'logits/rejected': '-1.793', 'mean_token_accuracy': '0.9778', 'rewards/chosen': '0.1087', 'rewards/rejected': '-2.105', 'rewards/accuracies': '0.9062', 'rewards/margins': '2.214', 'logps/chosen': '-0.6129', 'logps/rejected': '-36.55', 'epoch': '0.08'}
+ 62%|██████▎   | 5/8 [00:34<00:26,  8.85s/it] 75%|███████▌  | 6/8 [00:37<00:13,  6.78s/it]                                             {'loss': '0.3703', 'grad_norm': '3.685', 'learning_rate': '1.875e-05', 'entropy': '0.2201', 'num_tokens': '3.546e+04', 'logits/chosen': '-1.344', 'logits/rejected': '-1.816', 'mean_token_accuracy': '0.9592', 'rewards/chosen': '0.1014', 'rewards/rejected': '-2.532', 'rewards/accuracies': '0.9688', 'rewards/margins': '2.633', 'logps/chosen': '-0.7975', 'logps/rejected': '-41.77', 'epoch': '0.096'}
+ 75%|███████▌  | 6/8 [00:37<00:13,  6.78s/it] 88%|████████▊ | 7/8 [00:40<00:05,  5.47s/it]                                             {'loss': '0.3961', 'grad_norm': '2.342', 'learning_rate': '1.25e-05', 'entropy': '0.1748', 'num_tokens': '4.134e+04', 'logits/chosen': '-1.313', 'logits/rejected': '-1.735', 'mean_token_accuracy': '0.9706', 'rewards/chosen': '0.09518', 'rewards/rejected': '-2.508', 'rewards/accuracies': '0.875', 'rewards/margins': '2.603', 'logps/chosen': '-0.6895', 'logps/rejected': '-39.8', 'epoch': '0.112'}
+ 88%|████████▊ | 7/8 [00:40<00:05,  5.47s/it]100%|██████████| 8/8 [00:43<00:00,  4.63s/it]                                             {'loss': '0.4487', 'grad_norm': '1.842', 'learning_rate': '6.25e-06', 'entropy': '0.1553', 'num_tokens': '4.745e+04', 'logits/chosen': '-1.287', 'logits/rejected': '-1.687', 'mean_token_accuracy': '0.9627', 'rewards/chosen': '0.09861', 'rewards/rejected': '-2.327', 'rewards/accuracies': '0.9062', 'rewards/margins': '2.424', 'logps/chosen': '-0.9194', 'logps/rejected': '-36.46', 'epoch': '0.128'}
+100%|██████████| 8/8 [00:43<00:00,  4.63s/it]                                             {'train_runtime': '43.36', 'train_samples_per_second': '5.904', 'train_steps_per_second': '0.185', 'train_loss': '0.5792', 'epoch': '0.128'}
+100%|██████████| 8/8 [00:43<00:00,  4.63s/it]100%|██████████| 8/8 [00:43<00:00,  5.42s/it]
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg       CPU Mem  Self CPU Mem      CUDA Mem  Self CUDA Mem    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us       11.286s       141.81%       11.286s        3.762s           0 B           0 B           0 B           0 B             3  
+                                     record_param_comms         0.67%     109.825ms         0.86%     140.836ms     121.620us        3.831s        48.14%        3.831s       3.308ms           0 B           0 B           0 B      -3.00 KB          1158  
+ncclDevKernel_AllGather_RING(ncclDevKernelArgsStorag...         0.00%       0.000us         0.00%       0.000us       0.000us        3.823s        48.04%        3.823s       3.560ms           0 B           0 B           0 B           0 B          1074  
+                                  nccl:_all_gather_base         0.00%       0.000us         0.00%       0.000us       0.000us        3.823s        48.04%        3.823s       3.580ms           0 B           0 B           0 B           0 B          1068  
+                                               aten::mm         6.03%     984.498ms         8.22%        1.340s      61.540us        1.390s        17.47%        1.390s      63.820us           0 B           0 B      37.52 GB      37.50 GB         21780  
+         turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn         0.00%       0.000us         0.00%       0.000us       0.000us     705.374ms         8.86%     705.374ms     220.154us           0 B           0 B           0 B           0 B          3204  
+                                              aten::mul         2.54%     414.062ms         3.69%     601.913ms      30.576us     686.137ms         8.62%     686.148ms      34.855us           0 B           0 B      49.32 GB      49.29 GB         19686  
+                                            aten::copy_         1.60%     261.294ms         3.26%     531.049ms      15.420us     451.094ms         5.67%     451.232ms      13.102us           0 B           0 B           0 B           0 B         34440  
+                                              aten::add         0.97%     157.950ms         1.51%     246.472ms      24.813us     337.328ms         4.24%     337.450ms      33.973us           0 B           0 B      18.99 GB      18.98 GB          9933  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     291.607ms         3.66%     291.607ms      23.165us           0 B           0 B           0 B           0 B         12588  
+                            aten::split_with_sizes_copy         0.25%      40.849ms         0.74%     120.391ms     135.575us     272.686ms         3.43%     274.916ms     309.590us           0 B           0 B           0 B      -5.13 MB           888  
+at::native::detail::split_with_sizes_copy_out_contig...         0.00%       0.000us         0.00%       0.000us       0.000us     272.686ms         3.43%     272.686ms     307.079us           0 B           0 B           0 B           0 B           888  
+                                            aten::addmm         0.93%     150.957ms         1.24%     201.580ms      76.010us     239.246ms         3.01%     239.246ms      90.213us           0 B           0 B       1.69 GB       1.69 GB          2652  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     197.974ms         2.49%     197.974ms      33.807us           0 B           0 B           0 B           0 B          5856  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     190.369ms         2.39%     190.369ms      27.399us           0 B           0 B           0 B           0 B          6948  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us     185.113ms         2.33%     185.113ms      17.854us           0 B           0 B           0 B           0 B         10368  
+                                   aten::_foreach_copy_         0.48%      77.553ms         2.16%     353.176ms     198.860us     162.445ms         2.04%     380.859ms     214.448us           0 B           0 B           0 B           0 B          1776  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     158.132ms         1.99%     158.132ms     109.814us           0 B           0 B           0 B           0 B          1440  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us     148.100ms         1.86%     148.100ms     160.282us           0 B           0 B           0 B           0 B           924  
+         turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_nn         0.00%       0.000us         0.00%       0.000us       0.000us     125.640ms         1.58%     125.640ms      63.072us           0 B           0 B           0 B           0 B          1992  
+void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s...         0.00%       0.000us         0.00%       0.000us       0.000us     112.570ms         1.41%     112.570ms      27.919us           0 B           0 B           0 B           0 B          4032  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     101.064ms         1.27%     101.064ms      21.875us           0 B           0 B           0 B           0 B          4620  
+         turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn         0.00%       0.000us         0.00%       0.000us       0.000us     100.623ms         1.26%     100.623ms     232.924us           0 B           0 B           0 B           0 B           432  
+    turing_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f_tn         0.00%       0.000us         0.00%       0.000us       0.000us      96.637ms         1.21%      96.637ms     122.016us           0 B           0 B           0 B           0 B           792  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      89.112ms         1.12%      89.112ms      37.695us           0 B           0 B           0 B           0 B          2364  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 16.313s
+Self CUDA time total: 7.958s
+
+{
+ "label": "fsdp2_profile",
+ "distributed_type": "DistributedType.FSDP",
+ "num_processes": 2,
+ "grad_acc": 4,
+ "pairs_per_step": 32,
+ "steps": 8,
+ "timed_steps": 7,
+ "mean_step_s": 3.223905100000008,
+ "pairs_per_s": 9.925850484866915,
+ "train_wall_s": 44.25425753000013,
+ "losses": [
+  0.91876220703125,
+  0.9097900390625,
+  0.55084228515625,
+  0.659332275390625,
+  0.3800048828125,
+  0.37030029296875,
+  0.39605712890625,
+  0.4487152099609375
+ ],
+ "learning_rates": [
+  5e-05,
+  4.375e-05,
+  3.7500000000000003e-05,
+  3.125e-05,
+  2.5e-05,
+  1.8750000000000002e-05,
+  1.25e-05,
+  6.25e-06
+ ],
+ "skipped_steps": [],
+ "final_loss_scale": 32768.0,
+ "deepspeed_fp16": null,
+ "deepspeed_zero": null,
+ "torch": "2.11.0+cu130",
+ "profiled": true
+}

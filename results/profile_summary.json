@@ -1,0 +1,67 @@
+{
+ "ddp": {
+  "profiled_steps": 3,
+  "window_ms_per_step": 3307.103647135417,
+  "busy_ms_per_step": 1170.9035592447917,
+  "idle_ms_per_step": 2136.200087890625,
+  "kernel_ms_per_step": {
+   "matrix multiply": 414.13082733333295,
+   "attention": 36.15270033333338,
+   "communication": 8.539289666666667,
+   "copies and casts": 327.1204763333025,
+   "optimizer": 1.9602770000000007,
+   "other elementwise": 389.9268989999988
+  },
+  "communication_ms_per_step": 8.539286783854166,
+  "exposed_communication_ms_per_step": 1.6125813802083333,
+  "streams": [
+   7,
+   17
+  ],
+  "gpu_events": 138258
+ },
+ "zero2": {
+  "profiled_steps": 3,
+  "window_ms_per_step": 3174.273290690104,
+  "busy_ms_per_step": 977.0176988932292,
+  "idle_ms_per_step": 2197.255591796875,
+  "kernel_ms_per_step": {
+   "matrix multiply": 509.0327330000046,
+   "attention": 45.60667366666657,
+   "communication": 18.494792999999998,
+   "copies and casts": 62.28107566666623,
+   "optimizer": 0.5400843333333334,
+   "other elementwise": 341.06201666666044
+  },
+  "communication_ms_per_step": 18.494789713541667,
+  "exposed_communication_ms_per_step": 18.494789713541667,
+  "streams": [
+   7
+  ],
+  "gpu_events": 114264
+ },
+ "fsdp2": {
+  "profiled_steps": 3,
+  "window_ms_per_step": 3764.996169921875,
+  "busy_ms_per_step": 2159.2137239583335,
+  "idle_ms_per_step": 1605.7824459635417,
+  "kernel_ms_per_step": {
+   "matrix multiply": 537.4774773333371,
+   "attention": 39.08613933333336,
+   "communication": 1277.0671706666667,
+   "copies and casts": 319.3593036665932,
+   "optimizer": 1.0262496666666665,
+   "other elementwise": 478.7628829999877
+  },
+  "communication_ms_per_step": 1277.0671725260418,
+  "exposed_communication_ms_per_step": 819.2386061197917,
+  "streams": [
+   7,
+   17,
+   18,
+   22,
+   26
+  ],
+  "gpu_events": 128712
+ }
+}

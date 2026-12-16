@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:22,  3.50it/s]Loading weights:  72%|███████▏  | 209/290 [00:00<00:00, 695.40it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 592.93it/s]
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+{'batch': 1, 'seq': 256, 'forward_ms_torch': 33.612081909179686, 'forward_ms_triton': 31.837802124023437, 'forward_ms_none': 26.408346557617186}
+{'batch': 4, 'seq': 256, 'forward_ms_torch': 82.56657104492187, 'forward_ms_triton': 79.79534912109375, 'forward_ms_none': 76.230859375}
+{'batch': 16, 'seq': 256, 'forward_ms_torch': 350.097265625, 'forward_ms_triton': 352.5185546875, 'forward_ms_none': 359.102880859375}
+torch {'kernel_ms': 393.203198, 'kernels_per_forward': 1533.0, 'rmsnorm_gpu_span_ms': 33.57189433333333, 'forward_gpu_span_ms': 395.94164700000005}
+triton {'kernel_ms': 372.1960483333333, 'kernels_per_forward': 1190.0, 'rmsnorm_gpu_span_ms': 3.017358, 'forward_gpu_span_ms': 374.01653600000003}
