@@ -175,6 +175,27 @@ def triton_chart():
     plt.close(fig)
 
 
+def forward_chart():
+    """GPU time in the norm layers, GPU time in all kernels and kernels launched, per forward pass."""
+    prof = load("forward/triton_forward.json")["profile"]
+    names = ["PyTorch norm", "Triton norm"]
+    colors = [MUTED, "#2a78d6"]
+    panels = (("rmsnorm_gpu_span_ms", "Norm layers, GPU time (ms)", lambda v: f"{v:.1f}"),
+              ("kernel_ms", "All kernels, GPU time (ms)", lambda v: f"{v:.1f}"),
+              ("kernels_per_forward", "Kernels launched", lambda v: f"{v:,.0f}"))
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.8))
+    for ax, (key, heading, fmt) in zip(axes, panels):
+        bar_panel(ax, names, [prof["torch"][key], prof["triton"][key]], colors, heading, fmt)
+    axes[2].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    norm_cut = 1 - prof["triton"]["rmsnorm_gpu_span_ms"] / prof["torch"]["rmsnorm_gpu_span_ms"]
+    all_cut = 1 - prof["triton"]["kernel_ms"] / prof["torch"]["kernel_ms"]
+    footer(fig, f"Tesla T4, PyTorch Profiler, mean of 3 forward passes of 16 x 256 tokens. GPU time fell "
+                f"{norm_cut:.0%} in the norm layers and {all_cut:.1%} across all kernels.")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(DOCS / "forward_norm_gpu_time.png", dpi=160)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     DOCS.mkdir(exist_ok=True)
     rs = runs()
@@ -182,4 +203,5 @@ if __name__ == "__main__":
     loss_curves(rs)
     step_breakdown(rs)
     triton_chart()
+    forward_chart()
     print("wrote", sorted(p.name for p in DOCS.glob("*.png")))

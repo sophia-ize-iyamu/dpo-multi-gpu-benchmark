@@ -1,5 +1,12 @@
 # DPO Multi-GPU Benchmark
 
+![PyTorch 2.11](https://img.shields.io/badge/PyTorch-2.11-EE4C2C?logo=pytorch&logoColor=white)
+![DeepSpeed 0.20.3](https://img.shields.io/badge/DeepSpeed-0.20.3-0A66C2)
+![Triton 3.6](https://img.shields.io/badge/Triton-3.6-2A78D6)
+![Hugging Face TRL 1.16](https://img.shields.io/badge/Hugging%20Face%20TRL-1.16-FFD21E?logo=huggingface&logoColor=black)
+![NVIDIA, 2 Tesla T4 GPUs](https://img.shields.io/badge/NVIDIA-2%20Tesla%20T4-76B900?logo=nvidia&logoColor=white)
+![Kaggle notebooks](https://img.shields.io/badge/Kaggle-notebooks-20BEFF?logo=kaggle&logoColor=white)
+
 I timed the DPO fine-tune from my [finance headline sentiment project](https://github.com/sophia-ize-iyamu/finance-headline-sentiment-dpo) under 4 launchers on 2 T4 GPUs, then profiled each one. I also wrote a fused RMSNorm kernel in Triton and tested it inside the model.
 
 ![Training pairs per second and peak memory per GPU for each launcher](docs/throughput_memory.png)
@@ -20,9 +27,9 @@ I timed the DPO fine-tune from my [finance headline sentiment project](https://g
 
 ## Links
 
-- [Benchmark notebook on Kaggle](https://www.kaggle.com/code/sophiaizeiyamu/dpo-multi-gpu-benchmark)
-- [Forward-pass notebook on Kaggle](https://www.kaggle.com/code/sophiaizeiyamu/dpo-multi-gpu-benchmark-forward-profile)
-- [Smoke-run notebook on Kaggle](https://www.kaggle.com/code/sophiaizeiyamu/dpo-multi-gpu-benchmark-smoke)
+- [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/sophiaizeiyamu/dpo-multi-gpu-benchmark) Benchmark notebook
+- [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/sophiaizeiyamu/dpo-multi-gpu-benchmark-forward-profile) Forward-pass notebook
+- [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/sophiaizeiyamu/dpo-multi-gpu-benchmark-smoke) Smoke-run notebook
 
 ## Goal
 
@@ -46,6 +53,33 @@ I wanted to measure the speed and memory of each launcher on a small fine-tuning
 | DDP | `accelerate launch --multi_gpu --num_processes 2` |
 | ZeRO-2 | DeepSpeed stage 2 with no offload, from `ds_zero2.yaml` |
 | FSDP2 | 1 shard unit per Qwen2 decoder layer, weights resharded after each forward pass, from `fsdp2.yaml` |
+
+```mermaid
+flowchart LR
+    subgraph DDP["DDP"]
+        direction TB
+        D0["GPU 0<br/>all weights<br/>all gradients and optimizer state"]
+        DC(["all-reduce gradients"])
+        D1["GPU 1<br/>all weights<br/>all gradients and optimizer state"]
+        D0 --- DC --- D1
+    end
+    subgraph ZERO2["ZeRO-2"]
+        direction TB
+        Z0["GPU 0<br/>all weights<br/>half the gradients and optimizer state"]
+        ZC(["reduce-scatter gradients<br/>all-gather updated weights"])
+        Z1["GPU 1<br/>all weights<br/>half the gradients and optimizer state"]
+        Z0 --- ZC --- Z1
+    end
+    subgraph FSDP2["FSDP2"]
+        direction TB
+        F0["GPU 0<br/>half of each layer's weights<br/>half the gradients and optimizer state"]
+        FC(["all-gather each layer's weights<br/>before its forward and backward,<br/>reduce-scatter gradients"])
+        F1["GPU 1<br/>half of each layer's weights<br/>half the gradients and optimizer state"]
+        F0 --- FC --- F1
+    end
+```
+
+Gradients and optimizer state exist only for the 8.8 million LoRA parameters. The rounded boxes are the NCCL traffic between the 2 GPUs, which goes over PCIe.
 
 ### Profiling
 
@@ -83,11 +117,16 @@ ZeRO-2 and FSDP2 stayed within 0.010 of DDP's loss at every step. The 1-GPU loss
 
 #### fp16 loss scaling
 
+<details>
+<summary>Show the loss-scale details</summary>
+
 My 6-step test run used DeepSpeed's default fp16 settings. At step 5, ZeRO-2's loss was 0.817 and DDP's was 0.685, on the same data. ZeRO-2's learning rate was 2 steps behind, since in DeepSpeed the schedule isn't stepped on a skipped step. With the default `hysteresis: 2`, the loss scale stays unchanged at the 1st overflow, so the next step can overflow too.
 
 For the full run, I set DeepSpeed's scaler to PyTorch's GradScaler defaults: start at 2^16, halve on every overflow and double after 2,000 clean steps. Under ZeRO-2, steps 1 and 23 were then skipped, and the loss scale ended at 16,384, the same scale as under DDP and FSDP2.
 
 With PyTorch 2.8 or later, the default optimizer in Transformers is fused AdamW. An overflowed update is skipped inside its kernel, and the learning-rate schedule is still stepped. By step 40, ZeRO-2's learning rate was 2 steps behind DDP's, and that lag is part of the reason for the 0.010 gap.
+
+</details>
 
 ### Time per step
 
@@ -126,6 +165,11 @@ Inside the model, I timed a batch of 16 sequences of 256 tokens. The forward pas
 
 #### Inside the forward pass
 
+![GPU time in the norm layers and in all kernels, and kernels launched per forward pass, PyTorch norm against Triton norm](docs/forward_norm_gpu_time.png)
+
+<details>
+<summary>Show the profiler and timing details</summary>
+
 I ran a 2nd notebook on 1 T4 to find out why the gain was so small. With the PyTorch Profiler, I recorded 3 forward passes of the 16 x 256 batch with each norm.
 
 | Per forward pass, 16 x 256 tokens | PyTorch norm | Triton norm |
@@ -148,7 +192,22 @@ At 16 x 256, the times rose in the order I ran them, and the run with no norm la
 
 At 1 x 256, skipping the norm layers saved 7.2 ms per forward pass, and the Triton kernel saved 1.8 ms. At 4 x 256, the savings were 6.3 ms and 2.8 ms. My reading is that at these sizes, host-side time per norm call is larger than GPU time. My Triton call costs almost as much host time as the 8 PyTorch operations. I haven't measured host time per call. CUDA graphs or `torch.compile` would reduce launch overhead, and I'd test those next.
 
+</details>
+
 ## Run it yourself
+
+<details>
+<summary>Show the steps and Kaggle notes</summary>
+
+```mermaid
+flowchart LR
+    S["src/"] --> N["make_notebooks.py"]
+    N -->|"kaggle kernels push"| K["3 Kaggle notebooks<br/>smoke, bench, forward"]
+    K -->|"kaggle kernels output"| R["results/"]
+    R --> P["profile_summary.py"]
+    P --> M["make_figures.py"]
+    M --> D["docs/ charts"]
+```
 
 1. Create a Kaggle account and verify your phone number, which Kaggle requires for GPUs and internet access. Save a Kaggle API token in the `KAGGLE_API_TOKEN` environment variable.
 2. Run `python make_notebooks.py <kaggle-username>` to build the 3 notebooks from the code in `src/`.
@@ -163,6 +222,8 @@ At 1 x 256, skipping the norm layers saved 7.2 ms per forward pass, and the Trit
 - LoRA layers fail to build in PEFT 0.21 while Kaggle's torchao 0.10 is installed, so I uninstall torchao first.
 - Each launcher is run in its own process group, with a hard time limit and its own log file in `/kaggle/working/bench`.
 - Each profiler trace is 30 to 40 MB, so the traces are compressed and kept out of git.
+
+</details>
 
 ## Limitations
 
