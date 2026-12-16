@@ -175,6 +175,48 @@ def triton_chart():
     plt.close(fig)
 
 
+def launcher_layout():
+    """What each GPU holds under DDP, ZeRO-2 and FSDP2, and the traffic between the 2 GPUs."""
+    import textwrap
+    from matplotlib.patches import Rectangle
+    colors = {k: c for k, _, c in LAUNCHERS}
+    rows = (("ddp", "DDP", 1.0, 1.0, "All-reduce gradients after the backward pass"),
+            ("zero2", "ZeRO-2", 1.0, 0.5, "Reduce-scatter gradients, then all-gather the updated weights"),
+            ("fsdp2", "FSDP2", 0.5, 0.5, "All-gather each layer's weights before its forward and backward pass, "
+                                         "and reduce-scatter gradients"))
+    fig = plt.figure(figsize=(10, 3.3))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 33)
+    ax.axis("off")
+    ax.text(1, 31, "What each GPU holds, and what crosses between them", fontsize=11, fontweight="bold",
+            color=INK, va="center")
+    ax.text(1, 28.6, "Top bar: weights. Bottom bar: gradients and optimizer state. The filled part is held on that GPU.",
+            fontsize=8.5, color=INK2, va="center")
+    cells = ((11, 31, "GPU 0", "left"), (36, 56, "GPU 1", "right"))
+    for x0, x1, name, _ in cells:
+        ax.text((x0 + x1) / 2, 25.6, name, fontsize=9, fontweight="bold", color=INK2, ha="center", va="center")
+    ax.text(62, 25.6, "Traffic between the 2 GPUs", fontsize=9, fontweight="bold", color=INK2, va="center")
+    for i, (key, name, weights, state, traffic) in enumerate(rows):
+        yc = 21 - 7 * i
+        if i:
+            ax.plot([1, 99], [yc + 3.5, yc + 3.5], color=GRID, linewidth=1)
+        ax.add_patch(Rectangle((1, yc - 0.6), 1.2, 1.2, color=colors[key]))
+        ax.text(3, yc, name, fontsize=10, fontweight="bold", color=INK, va="center")
+        for x0, x1, _, side in cells:
+            for frac, y in ((weights, yc + 0.3), (state, yc - 1.8)):
+                ax.add_patch(Rectangle((x0, y), x1 - x0, 1.5, color=GRID, linewidth=0))
+                width = (x1 - x0) * frac
+                start = x0 if (frac == 1 or side == "left") else x1 - width
+                ax.add_patch(Rectangle((start, y), width, 1.5, color=colors[key], linewidth=0))
+                ax.text(x1 + 0.6, y + 0.75, "all" if frac == 1 else "half", fontsize=8, color=INK, va="center")
+        ax.text(62, yc, "\n".join(textwrap.wrap(traffic, 58)), fontsize=8.5, color=INK, va="center", linespacing=1.4)
+    footer(fig, "Gradients and optimizer state exist only for the 8.8 million LoRA parameters. "
+                "Traffic between the 2 T4 GPUs goes over PCIe.")
+    fig.savefig(DOCS / "launcher_layout.png", dpi=160)
+    plt.close(fig)
+
+
 def forward_chart():
     """GPU time in the norm layers, GPU time in all kernels and kernels launched, per forward pass."""
     prof = load("forward/triton_forward.json")["profile"]
@@ -204,4 +246,5 @@ if __name__ == "__main__":
     step_breakdown(rs)
     triton_chart()
     forward_chart()
+    launcher_layout()
     print("wrote", sorted(p.name for p in DOCS.glob("*.png")))

@@ -54,32 +54,7 @@ I wanted to measure the speed and memory of each launcher on a small fine-tuning
 | ZeRO-2 | DeepSpeed stage 2 with no offload, from `ds_zero2.yaml` |
 | FSDP2 | 1 shard unit per Qwen2 decoder layer, weights resharded after each forward pass, from `fsdp2.yaml` |
 
-```mermaid
-flowchart LR
-    subgraph DDP["DDP"]
-        direction TB
-        D0["GPU 0<br/>all weights<br/>all gradients and optimizer state"]
-        DC(["all-reduce gradients"])
-        D1["GPU 1<br/>all weights<br/>all gradients and optimizer state"]
-        D0 --- DC --- D1
-    end
-    subgraph ZERO2["ZeRO-2"]
-        direction TB
-        Z0["GPU 0<br/>all weights<br/>half the gradients and optimizer state"]
-        ZC(["reduce-scatter gradients<br/>all-gather updated weights"])
-        Z1["GPU 1<br/>all weights<br/>half the gradients and optimizer state"]
-        Z0 --- ZC --- Z1
-    end
-    subgraph FSDP2["FSDP2"]
-        direction TB
-        F0["GPU 0<br/>half of each layer's weights<br/>half the gradients and optimizer state"]
-        FC(["all-gather each layer's weights<br/>before its forward and backward,<br/>reduce-scatter gradients"])
-        F1["GPU 1<br/>half of each layer's weights<br/>half the gradients and optimizer state"]
-        F0 --- FC --- F1
-    end
-```
-
-Gradients and optimizer state exist only for the 8.8 million LoRA parameters. The rounded boxes are the NCCL traffic between the 2 GPUs, which goes over PCIe.
+![What each GPU holds under DDP, ZeRO-2 and FSDP2, and the traffic between the 2 GPUs](docs/launcher_layout.png)
 
 ### Profiling
 
