@@ -7,19 +7,19 @@
 ![NVIDIA, 2 Tesla T4 GPUs](https://img.shields.io/badge/NVIDIA-2%20Tesla%20T4-76B900?logo=nvidia&logoColor=white)
 ![Kaggle notebooks](https://img.shields.io/badge/Kaggle-notebooks-20BEFF?logo=kaggle&logoColor=white)
 
-I timed the DPO fine-tune from my [finance headline sentiment project](https://github.com/sophia-ize-iyamu/finance-headline-sentiment-dpo) under 4 launchers on 2 T4 GPUs, then profiled each one. I also wrote a fused RMSNorm kernel in Triton and tested it inside the model.
+I timed the DPO (direct preference optimization) fine-tune from my [finance headline sentiment project](https://github.com/sophia-ize-iyamu/finance-headline-sentiment-dpo) under 4 launchers on 2 T4 GPUs, then profiled each one. I also wrote a fused RMSNorm (root mean square normalization) kernel in Triton and tested it inside the model.
 
 ![Training pairs per second and peak memory per GPU for each launcher](docs/throughput_memory.png)
 
-*Kaggle, 13 Dec 2026. Training under DDP was 1.92x as fast as on 1 GPU. FSDP2 had the lowest memory per GPU and 25.8% fewer pairs per second than DDP.*
+*Kaggle, 13 Dec 2026. Training under DDP (Distributed Data Parallel) was 1.92x as fast as on 1 GPU. FSDP2 (Fully Sharded Data Parallel, version 2) had the lowest memory per GPU and 25.8% fewer pairs per second than DDP.*
 
 ## Summary
 
-| Model | Qwen2.5-0.5B-Instruct with a rank-16 LoRA adapter (8.8 million trainable parameters) |
+| Model | Qwen2.5-0.5B-Instruct with a rank-16 LoRA (low-rank adaptation) adapter, 8.8 million trainable parameters |
 |---|---|
-| Training | DPO plus an SFT term on 2,000 preference pairs, 32 pairs per step, 40 steps, fp16 |
+| Training | DPO plus an SFT (supervised fine-tuning) term on 2,000 preference pairs, 32 pairs per step, 40 steps, fp16 (16-bit floating point) |
 | Hardware | Kaggle, 2 NVIDIA Tesla T4 GPUs with 16 GB each |
-| Launchers | 1 GPU, DDP, DeepSpeed ZeRO-2 and FSDP2, all started with Hugging Face Accelerate |
+| Launchers | 1 GPU, DDP, DeepSpeed ZeRO-2 (Zero Redundancy Optimizer, stage 2) and FSDP2, all started with Hugging Face Accelerate |
 | Fastest | DDP: 16.8 pairs per second, 1.92x the 1-GPU rate |
 | Least memory | FSDP2: 1.19 GB per GPU, 0.29 GB less than DDP |
 | Loss | ZeRO-2 and FSDP2 within 0.010 of DDP at every step |
@@ -42,8 +42,8 @@ I wanted to measure the speed and memory of each launcher on a small fine-tuning
 - Same model, data, LoRA settings and loss as `train_dpo.py` in the sentiment project. LoRA rank 16 on all linear layers, learning rate 5e-5, beta 0.1 and sequences up to 256 tokens.
 - Each launcher trains on 32 pairs per optimizer step. On 2 GPUs that's 4 pairs per GPU with 4 accumulation steps; on 1 GPU it's 8 accumulation steps.
 - Each launcher ran 40 steps with the same seed and data order. I timed steps 6 to 40, with a `torch.cuda.synchronize()` at the start and end of each step.
-- fp16 mixed precision, since T4 GPUs have no bf16 support. Transformers 5 loads the base weights in bf16, the checkpoint's own type.
-- Versions: PyTorch 2.11.0 (CUDA 13.0), Transformers 5.20.2, TRL 1.16.0, PEFT 0.21.2, Accelerate 1.15.0, DeepSpeed 0.20.3, Triton 3.6.0.
+- fp16 mixed precision, since T4 GPUs have no bf16 (bfloat16, a 16-bit format with the range of 32-bit floats) support. Transformers 5 loads the base weights in bf16, the checkpoint's own type.
+- Versions: PyTorch 2.11.0 (CUDA 13.0), Transformers 5.20.2, TRL (Transformer Reinforcement Learning) 1.16.0, PEFT (parameter-efficient fine-tuning) 0.21.2, Accelerate 1.15.0, DeepSpeed 0.20.3, Triton 3.6.0.
 
 ### Launchers
 
@@ -60,11 +60,11 @@ I wanted to measure the speed and memory of each launcher on a small fine-tuning
 
 - For each 2-GPU launcher, I ran 8 more steps with the PyTorch Profiler on rank 0, recording steps 3 to 5.
 - With `src/profile_summary.py`, I added up the GPU time in each Chrome trace by kernel type.
-- I also measured exposed communication: NCCL time with no compute kernel running on the GPU at the same moment. All exposed communication time is added to the step time.
+- I also measured exposed communication: NCCL (NVIDIA Collective Communications Library) time with no compute kernel running on the GPU at the same moment. All exposed communication time is added to the step time.
 
 ### Triton kernel
 
-- In Hugging Face Transformers, Qwen2's RMSNorm is computed with 8 separate PyTorch operations. They are: cast to fp32, square, mean, add epsilon, reciprocal square root, multiply, cast back and multiply by the weight. The whole activation is read and written for each one.
+- In Hugging Face Transformers, Qwen2's RMSNorm is computed with 8 separate PyTorch operations. They are: cast to fp32 (32-bit floating point), square, mean, add epsilon, reciprocal square root, multiply, cast back and multiply by the weight. The whole activation is read and written for each one.
 - I wrote 1 Triton kernel with 1 row per program. Each activation is read once and written once, with the arithmetic in fp32.
 - I checked it against the Hugging Face formula at 4 sizes and timed both with `triton.testing.do_bench`.
 - Then I swapped it into all 49 RMSNorm layers of the model, timed the forward pass and compared the logits with an fp32 run.
@@ -73,7 +73,7 @@ I wanted to measure the speed and memory of each launcher on a small fine-tuning
 
 ### Speed and memory
 
-| Launcher | Seconds per step (sd) | Pairs per second | Speed-up over 1 GPU | Peak memory per GPU | Loss at step 40 |
+| Launcher | Seconds per step (standard deviation) | Pairs per second | Speed-up over 1 GPU | Peak memory per GPU | Loss at step 40 |
 |---|---|---|---|---|---|
 | 1 GPU | 3.65 (0.08) | 8.8 | 1.00x | 1.41 GB | 0.290 |
 | DDP | 1.90 (0.06) | 16.8 | 1.92x | 1.48 GB | 0.290 |
@@ -117,7 +117,7 @@ With PyTorch 2.8 or later, the default optimizer in Transformers is fused AdamW.
 | Exposed communication | 1.6 ms | 18.5 ms | 819 ms |
 | GPU kernels per step | 43,217 | 33,555 | 40,075 |
 
-Under FSDP2, the frozen base weights were collected with 358 all-gather calls per step. Communication took 1,277 ms per step, and for 819 ms of that, no compute kernel was running on GPU 0. T4 GPUs have no NVLink, so data between the 2 GPUs goes over PCIe.
+Under FSDP2, the frozen base weights were collected with 358 all-gather calls per step. Communication took 1,277 ms per step, and for 819 ms of that, no compute kernel was running on GPU 0. T4 GPUs have no NVLink (NVIDIA's direct GPU-to-GPU link), so data between the 2 GPUs goes over PCIe (PCI Express, the standard expansion bus).
 
 Copies took about 320 ms per step under DDP and FSDP2, mostly type casts. Under fp16 autocast, the bf16 base weights are cast to fp16 before each matrix multiply. With DeepSpeed, the model is converted to fp16 once at the start, and copies took 62 ms per step under ZeRO-2.
 
