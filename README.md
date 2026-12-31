@@ -9,6 +9,10 @@
 
 I timed the DPO (direct preference optimization) fine-tune from my [finance headline sentiment project](https://github.com/sophia-ize-iyamu/finance-headline-sentiment-dpo) under 4 launchers on 1 or 2 T4 GPUs, then profiled the 3 that use 2 GPUs. I also wrote a fused RMSNorm (root mean square normalization) kernel in Triton and tested it inside the model.
 
+![Explainer video, 88 seconds. An AI is trained on practice questions, at 8.8 a second on 1 GPU. With a copy of the AI on each of 2 GPUs, training is 1.92x as fast. With the AI split between them, pieces are swapped at every step, and training is 1.43x as fast, with 1.19 GB of memory per GPU instead of 1.48 GB. Then my results: 4 launchers timed, 0.82 seconds of waiting for the other GPU in each 2.56-second FSDP2 step, and a Triton kernel that cut GPU time in the 49 norm layers from 33.6 to 3.0 ms per forward pass.](docs/dpo-multi-gpu-benchmark-demo.webp)
+
+*In the video, a question is 1 training pair: a headline, a right answer and a wrong one (a wrong label, or the right label in the wrong format). Swaps are the all-gather calls used to collect the other half of each layer in the split version (FSDP2). Waiting is its exposed communication, from 3 profiled steps on GPU 0.*
+
 ![Training pairs per second and peak memory per GPU for each launcher](docs/throughput_memory.png)
 
 *Kaggle, 13 Dec 2026. Training under DDP (Distributed Data Parallel) was 1.92x as fast as on 1 GPU. FSDP2 (Fully Sharded Data Parallel, version 2) had the lowest memory per GPU and 25.8% fewer pairs per second than DDP.*
@@ -117,7 +121,7 @@ With PyTorch 2.8 or later, the default optimizer in Transformers is fused AdamW.
 | Exposed communication | 1.6 ms | 18.5 ms | 819 ms |
 | GPU kernels per step | 43,217 | 33,555 | 40,075 |
 
-Under FSDP2, the frozen base weights were collected with 296 all-gather calls per step. Another 62 calls per step moved only 1 to 4 values each, and the DDP run had the same 62. Communication took 1,277 ms per step, and for 819 ms of that, no compute kernel was running on GPU 0. T4 GPUs have no NVLink (NVIDIA's direct GPU-to-GPU link), so data between the 2 GPUs goes over PCIe (PCI Express, the standard expansion bus).
+Under FSDP2, the frozen base weights were collected with 296 all-gather calls per step. Another 62 calls per step were for only 1 to 4 values each, and I counted the same 62 under DDP. Communication took 1,277 ms per step, and for 819 ms of that, no compute kernel was running on GPU 0. T4 GPUs have no NVLink (NVIDIA's direct GPU-to-GPU link), so data between the 2 GPUs goes over PCIe (PCI Express, the standard expansion bus).
 
 Copies took about 320 ms per step under DDP and FSDP2, mostly type casts. Under fp16 autocast, the bf16 base weights are cast to fp16 before each matrix multiply. With DeepSpeed, the model is converted to fp16 once at the start, and copies took 62 ms per step under ZeRO-2.
 
@@ -202,7 +206,7 @@ flowchart LR
 
 ## Limitations
 
-- I tested 1 small model with a LoRA adapter. ZeRO-2 and FSDP2 are built for models whose weights, gradients or optimizer state don't fit on 1 GPU. This model already fits on 1 GPU, and the job gives ZeRO-2 almost nothing to split.
+- I tested 1 small model with a LoRA adapter. ZeRO-2 and FSDP2 are built for models whose weights, gradients or optimizer state don't fit on 1 GPU. This model already fits on 1 GPU, and with ZeRO-2 there's almost nothing to split.
 - Each launcher ran once, on 1 Kaggle machine. The standard deviation across the 35 timed steps was 0.06 to 0.11 s, but run-to-run variation is unmeasured.
 - The host-side times in the step chart are estimates. GPU time is from the profiled runs, which were slower (2.70 s per DDP step), and step time is from the unprofiled runs.
 - Peak memory is PyTorch's allocated maximum. NCCL's own buffers aren't included.
