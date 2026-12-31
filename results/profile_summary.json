@@ -14,6 +14,8 @@
   },
   "communication_ms_per_step": 8.539286783854166,
   "exposed_communication_ms_per_step": 1.6125813802083333,
+  "all_gather_calls_per_step": 62.0,
+  "all_gather_weight_calls_per_step": 0.0,
   "streams": [
    7,
    17
@@ -35,6 +37,8 @@
   },
   "communication_ms_per_step": 18.494789713541667,
   "exposed_communication_ms_per_step": 18.494789713541667,
+  "all_gather_calls_per_step": 63.0,
+  "all_gather_weight_calls_per_step": 1.0,
   "streams": [
    7
   ],
@@ -55,6 +59,8 @@
   },
   "communication_ms_per_step": 1277.0671725260418,
   "exposed_communication_ms_per_step": 819.2386061197917,
+  "all_gather_calls_per_step": 358.0,
+  "all_gather_weight_calls_per_step": 296.0,
   "streams": [
    7,
    17,
