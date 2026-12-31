@@ -7,7 +7,7 @@
 ![NVIDIA, 2 Tesla T4 GPUs](https://img.shields.io/badge/NVIDIA-2%20Tesla%20T4-76B900?logo=nvidia&logoColor=white)
 ![Kaggle notebooks](https://img.shields.io/badge/Kaggle-notebooks-20BEFF?logo=kaggle&logoColor=white)
 
-I timed the DPO (direct preference optimization) fine-tune from my [finance headline sentiment project](https://github.com/sophia-ize-iyamu/finance-headline-sentiment-dpo) under 4 launchers on 2 T4 GPUs, then profiled each one. I also wrote a fused RMSNorm (root mean square normalization) kernel in Triton and tested it inside the model.
+I timed the DPO (direct preference optimization) fine-tune from my [finance headline sentiment project](https://github.com/sophia-ize-iyamu/finance-headline-sentiment-dpo) under 4 launchers on 1 or 2 T4 GPUs, then profiled the 3 that use 2 GPUs. I also wrote a fused RMSNorm (root mean square normalization) kernel in Triton and tested it inside the model.
 
 ![Training pairs per second and peak memory per GPU for each launcher](docs/throughput_memory.png)
 
@@ -59,7 +59,7 @@ I wanted to measure the speed and memory of each launcher on a small fine-tuning
 ### Profiling
 
 - For each 2-GPU launcher, I ran 8 more steps with the PyTorch Profiler on rank 0, recording steps 3 to 5.
-- With `src/profile_summary.py`, I added up the GPU time in each Chrome trace by kernel type.
+- With `src/profile_summary.py`, I added up the GPU time in each Chrome trace by kernel type, and counted the all-gather calls.
 - I also measured exposed communication: NCCL (NVIDIA Collective Communications Library) time with no compute kernel running on the GPU at the same moment. All exposed communication time is added to the step time.
 
 ### Triton kernel
@@ -82,7 +82,7 @@ I wanted to measure the speed and memory of each launcher on a small fine-tuning
 
 DDP's speed-up was 96% of a perfect 2x. ZeRO-2 ran at DDP's speed with 0.75 GB more per GPU. With ZeRO-2, gradients and optimizer state are split across GPUs. Here those exist only for the 8.8 million LoRA parameters, about 35 MB in fp32. I didn't break down the extra 0.75 GB.
 
-With FSDP2, the frozen base weights are split too, and memory per GPU was 0.29 GB lower than under DDP. The full weights are then collected on each GPU before every forward and backward pass, and throughput was 25.8% lower than DDP's.
+With FSDP2, the frozen base weights are split too, and memory per GPU was 0.29 GB lower than under DDP. It isn't half of DDP's, because each GPU also holds its activations and a full copy of each layer while that layer runs. I didn't break down the 1.19 GB. Each layer's weights are collected just before it runs, in every forward and backward pass, and throughput was 25.8% lower than DDP's.
 
 ### Loss match
 
@@ -117,7 +117,7 @@ With PyTorch 2.8 or later, the default optimizer in Transformers is fused AdamW.
 | Exposed communication | 1.6 ms | 18.5 ms | 819 ms |
 | GPU kernels per step | 43,217 | 33,555 | 40,075 |
 
-Under FSDP2, the frozen base weights were collected with 358 all-gather calls per step. Communication took 1,277 ms per step, and for 819 ms of that, no compute kernel was running on GPU 0. T4 GPUs have no NVLink (NVIDIA's direct GPU-to-GPU link), so data between the 2 GPUs goes over PCIe (PCI Express, the standard expansion bus).
+Under FSDP2, the frozen base weights were collected with 296 all-gather calls per step. Another 62 calls per step moved only 1 to 4 values each, and the DDP run had the same 62. Communication took 1,277 ms per step, and for 819 ms of that, no compute kernel was running on GPU 0. T4 GPUs have no NVLink (NVIDIA's direct GPU-to-GPU link), so data between the 2 GPUs goes over PCIe (PCI Express, the standard expansion bus).
 
 Copies took about 320 ms per step under DDP and FSDP2, mostly type casts. Under fp16 autocast, the bf16 base weights are cast to fp16 before each matrix multiply. With DeepSpeed, the model is converted to fp16 once at the start, and copies took 62 ms per step under ZeRO-2.
 
@@ -202,7 +202,7 @@ flowchart LR
 
 ## Limitations
 
-- I tested 1 small model with a LoRA adapter. ZeRO-2 and FSDP2 are built for models whose weights, gradients or optimizer state don't fit on 1 GPU. This job has almost nothing for them to split.
+- I tested 1 small model with a LoRA adapter. ZeRO-2 and FSDP2 are built for models whose weights, gradients or optimizer state don't fit on 1 GPU. This model already fits on 1 GPU, and the job gives ZeRO-2 almost nothing to split.
 - Each launcher ran once, on 1 Kaggle machine. The standard deviation across the 35 timed steps was 0.06 to 0.11 s, but run-to-run variation is unmeasured.
 - The host-side times in the step chart are estimates. GPU time is from the profiled runs, which were slower (2.70 s per DDP step), and step time is from the unprofiled runs.
 - Peak memory is PyTorch's allocated maximum. NCCL's own buffers aren't included.
@@ -217,7 +217,7 @@ flowchart LR
 | `src/bench_dpo.py` | The DPO training run, with step timing, skipped-step and loss-scale records, and the optional profiler |
 | `src/finsent.py` | Prompt and preference pairs, copied from the sentiment project |
 | `src/rmsnorm_triton.py` | The Triton RMSNorm kernel, its accuracy and speed checks, and the forward-pass check |
-| `src/profile_summary.py` | GPU time by kernel type and exposed communication, from a profiler trace |
+| `src/profile_summary.py` | GPU time by kernel type, exposed communication and all-gather calls, from a profiler trace |
 | `make_notebooks.py` | Code to build the 3 Kaggle notebooks from `src/` |
 | `notebooks/` | The generated notebooks and their `kernel-metadata.json` files |
 | `results/bench/` | Timings, losses, memory, profiler tables and logs from the full run |
